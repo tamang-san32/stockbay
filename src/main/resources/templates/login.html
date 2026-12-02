@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign in')}"></head>
+<body>
+<div class="login">
+  <section class="login-art">
+    <div class="brand"><span class="brand-mark"></span>StockBay</div>
+    <div>
+      <h1>Know what is on the shelf.</h1>
+      <p>Add stock, correct counts, remove old lines and print a report, all in one place.</p>
+    </div>
+  </section>
+  <section class="login-form">
+    <form class="card" th:action="@{/login}" method="post">
+      <h2>Sign in</h2>
+      <div class="alert" th:if="${error}" th:text="${error}"></div>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+</div>
+</body>
+</html>

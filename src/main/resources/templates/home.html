@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<div class="shell">
+  <aside th:replace="~{fragments/layout :: sidebar('home')}"></aside>
+  <main class="main">
+    <div class="page-head">
+      <h1>Home</h1>
+      <p>What would you like to do?</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" th:text="${totalProducts}">0</div><div class="lbl">Products</div></div>
+      <div class="stat"><div class="num" th:text="${#numbers.formatInteger(totalUnits,1,'COMMA')}">0</div><div class="lbl">Units in stock</div></div>
+      <div class="stat" th:classappend="${lowStock > 0} ? 'warn'"><div class="num" th:text="${lowStock}">0</div><div class="lbl">Low on stock (under 10)</div></div>
+      <div class="stat"><div class="num" th:text="${'$' + #numbers.formatDecimal(totalValue,1,'COMMA',2,'POINT')}">$0</div><div class="lbl">Stock value</div></div>
+    </div>
+
+    <div class="menu">
+      <a class="tile" th:href="@{/products/add}"><h2>Add item</h2><p>Enter a new product with its quantity.</p></a>
+      <a class="tile" th:href="@{/products/update}"><h2>Update item</h2><p>Change a name, price or quantity.</p></a>
+      <a class="tile danger" th:href="@{/products/delete}"><h2>Delete item</h2><p>Remove a product you no longer stock.</p></a>
+      <a class="tile" th:href="@{/products/report}"><h2>Report</h2><p>See every product, when it was added and how many are left.</p></a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

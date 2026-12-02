@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Update item')}"></head>
+<body>
+<div class="shell">
+  <aside th:replace="~{fragments/layout :: sidebar('update')}"></aside>
+  <main class="main">
+    <div class="page-head"><h1>Update item</h1><p>Editing <b th:text="${product.productNumber}"></b>.</p></div>
+    <form class="card form" th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post">
+      <div class="row2">
+        <div class="field">
+          <label for="productNumber">Product number</label>
+          <input id="productNumber" th:field="*{productNumber}" readonly>
+          <div class="hint">The number cannot be changed.</div>
+        </div>
+        <div class="field">
+          <label for="productName">Product name</label>
+          <input id="productName" th:field="*{productName}" autofocus>
+          <div class="err" th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <input id="category" th:field="*{category}">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" min="0" th:field="*{quantity}">
+          <div class="err" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+        </div>
+        <div class="field">
+          <label for="price">Unit price</label>
+          <input id="price" type="number" min="0" step="0.01" th:field="*{price}">
+          <div class="err" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Save changes</button>
+        <a class="btn ghost" th:href="@{/products/update}">Cancel</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

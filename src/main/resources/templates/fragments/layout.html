@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | StockBay'">StockBay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<aside th:fragment="sidebar(active)" class="sidebar">
+  <div class="brand"><span class="brand-mark"></span>StockBay</div>
+  <nav class="nav">
+    <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active'">Home</a>
+    <a th:href="@{/products/add}" th:classappend="${active == 'add'} ? 'active'">Add item</a>
+    <a th:href="@{/products/update}" th:classappend="${active == 'update'} ? 'active'">Update item</a>
+    <a th:href="@{/products/delete}" th:classappend="${active == 'delete'} ? 'active'">Delete item</a>
+    <a th:href="@{/products/report}" th:classappend="${active == 'report'} ? 'active'">Report</a>
+  </nav>
+  <div class="sidebar-foot">
+    Signed in as <b th:text="${session.user}">admin</b>
+    <a th:href="@{/logout}">Sign out</a>
+  </div>
+</aside>
+</body>
+</html>
